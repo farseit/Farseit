@@ -12,6 +12,8 @@ extend type Query {
   saasShops(search: String, take: Int, skip: Int, filter: String): JSON!
   saasShop(id: String!): JSON!
   saasPayments(status: String): JSON!
+  saasFeedbacks: JSON!
+  clientFeedbacks: JSON!
    shopHealth(live: Boolean): JSON!
      shopLanding(code: String!): JSON
 }
@@ -32,6 +34,8 @@ extend type Mutation {
   shopSetBotEnabled(enabled: Boolean!): Boolean!
   shopSubmitPayment(input: JSON!): JSON!
   saasApprovePayment(id: String!): Boolean!
+  saasSaveFeedback(input: JSON!): JSON!
+  saasDeleteFeedback(id: String!): Boolean!
   saasRejectPayment(id: String!, note: String): Boolean!
   saasSetShop(id: String!, input: JSON!): JSON!
     shopRepairPage(pageId: String!): Boolean!

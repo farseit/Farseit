@@ -292,3 +292,19 @@ model ShopIssue {
   @@unique([shopId, code, subject])
   @@index([shopId, lastAt])
 }
+
+model ClientFeedback {
+  id          String   @id @default(cuid())
+  projectName String
+  projectUrl  String?
+  imageUrl    String?
+  message     String
+  ownerName   String
+  designation String?
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}

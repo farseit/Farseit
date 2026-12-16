@@ -19,6 +19,7 @@ import { ShopAiKeyResolver, ShopAiKeyService } from './shop-aikey';
 import { pageCache } from './shop-router';
 import { ShopLandingResolver, ShopLandingService } from './shop-landing';
 import { ShopWebhookController } from './shop-webhook';
+import { ShopFeedbackResolver, ShopFeedbackService } from './shop-feedback';
 const GRAPH = 'https://graph.facebook.com/v21.0';
 const TRIAL_DAYS = 7;
 const PAGE_SELECT = { id: true, pageId: true, name: true, status: true, createdAt: true } as const; // tokenEnc kokhono bahire jay na
@@ -234,6 +235,7 @@ export class ShopResolver {
   ShopInboxService, ShopInboxResolver,
   ShopBillingService, ShopBillingResolver,
   ShopAdminService, ShopAdminResolver,
+  ShopFeedbackService, ShopFeedbackResolver,
 ],
   exports: [ShopService],
 })
