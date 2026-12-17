@@ -27,6 +27,12 @@ jobs:
           cp -r dist prisma src package.json package-lock.json start.js deploy/
           date +%s > deploy/tmp/restart.txt
 
+      - name: Check FTP secrets are set
+        run: |
+          [ -n "${{ secrets.FTP_SERVER }}" ] && echo "FTP_SERVER set" || echo "FTP_SERVER EMPTY"
+          [ -n "${{ secrets.FTP_USERNAME }}" ] && echo "FTP_USERNAME set" || echo "FTP_USERNAME EMPTY"
+          [ -n "${{ secrets.FTP_PASSWORD }}" ] && echo "FTP_PASSWORD set" || echo "FTP_PASSWORD EMPTY"
+
       - name: Upload via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
