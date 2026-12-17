@@ -69,7 +69,7 @@ const promises = ["Free consultation", "Reply within one business day", "Regular
 export default function WhyUs() {
   return (
     <MotionConfig reducedMotion="user">
-      <section id="work" className="section-pad relative overflow-hidden bg-fsurface">
+      <section id="why-us" className="section-pad relative overflow-hidden bg-fsurface">
         <div className="absolute inset-0 bg-grid-pattern bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,black,transparent)]" />
         <motion.div
           aria-hidden="true"

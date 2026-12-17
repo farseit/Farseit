@@ -308,3 +308,19 @@ model ClientFeedback {
 
   @@index([published, sortOrder])
 }
+model ShowcaseProject {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   // saas | website | mobile | custom
+  summary   String
+  imageUrl  String?
+  liveUrl   String?
+  techStack String[]
+  featured  Boolean  @default(false)
+  published Boolean  @default(true)
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, sortOrder])
+}

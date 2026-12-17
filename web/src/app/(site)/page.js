@@ -2,6 +2,7 @@ import Navbar from "@/components/site/Navbar";
 import Hero from "@/components/site/Hero";
 import About from "@/components/site/About";
 import Services from "@/components/site/Services";
+import Projects from "@/components/site/Projects";
 import FarseAI from "@/components/site/FarseAI";
 import TechStack from "@/components/site/TechStack";
 import WhyUs from "@/components/site/WhyUs";
@@ -16,6 +17,7 @@ export default function Home() {
       <Hero />
       <About />
       <Services />
+      <Projects />
       <FarseAI />
       <TechStack />
       <WhyUs />

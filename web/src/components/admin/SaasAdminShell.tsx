@@ -2,7 +2,7 @@
 import { BrandLogo } from '@/components/BrandLogo';
 
 import clsx from 'clsx';
-import { CreditCard, Globe, LogOut, Menu, MessageSquareQuote, Store, X } from 'lucide-react';
+import { Briefcase, CreditCard, Globe, LogOut, Menu, MessageSquareQuote, Store, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
@@ -134,11 +134,18 @@ function NavItems({ L, onNavigate }: { L: (bn: string, en: string) => string; on
   const sp = useSearchParams();
   const pathname = usePathname();
   const onSaas = pathname.startsWith('/admin/saas');
-  const current = !onSaas ? 'feedback' : sp.get('tab') === 'payments' ? 'payments' : 'shops';
+  const current = pathname.startsWith('/admin/projects')
+    ? 'projects'
+    : !onSaas
+      ? 'feedback'
+      : sp.get('tab') === 'payments'
+        ? 'payments'
+        : 'shops';
 
   const items = [
     { key: 'shops', href: '/admin/saas?tab=shops', icon: Store, label: L('শপ / সাইনআপ', 'Shops / signups') },
     { key: 'payments', href: '/admin/saas?tab=payments', icon: CreditCard, label: L('পেমেন্ট', 'Payments') },
+    { key: 'projects', href: '/admin/projects', icon: Briefcase, label: L('প্রজেক্ট শোকেস', 'Project showcase') },
     { key: 'feedback', href: '/admin/feedback', icon: MessageSquareQuote, label: L('ক্লায়েন্ট ফিডব্যাক', 'Client feedback') },
   ];
 
